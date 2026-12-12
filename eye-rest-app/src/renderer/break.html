@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time to Rest Your Eyes</title>
+    <link rel="stylesheet" href="break.css" />
+  </head>
+  <body>
+    <main class="break-card" role="dialog" aria-labelledby="breakTitle">
+      <div class="horizon-badge">
+        <span class="breathe-dot"></span>
+        <span>20-20-20 Eye Break</span>
+      </div>
+
+      <h1 id="breakTitle">Look 20 feet away</h1>
+      <p class="instruction">
+        Focus on something in the distance (~6 meters away), relax your shoulders, and blink slowly.
+      </p>
+
+      <div class="countdown-ring-wrap">
+        <svg class="countdown-svg" viewBox="0 0 140 140">
+          <circle class="ring-track" cx="70" cy="70" r="60"></circle>
+          <circle
+            id="breakProgressRing"
+            class="ring-fill"
+            cx="70"
+            cy="70"
+            r="60"
+            stroke-dasharray="376.99"
+            stroke-dashoffset="0"
+          ></circle>
+        </svg>
+        <div class="seconds-readout">
+          <span id="breakSeconds" class="seconds-num">20</span>
+          <span class="seconds-label">seconds</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="snoozeBtn" class="btn-snooze" type="button">Snooze 3 min</button>
+        <button id="skipBtn" type="button">Skip Break</button>
+      </div>
+
+      <p id="escHint" class="hint">Window closes automatically when the break ends</p>
+    </main>
+
+    <script src="break.js"></script>
+  </body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EyeRest — 20-20-20 Reminder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <div>
+            <h1>EyeRest</h1>
+            <p>20-20-20 Eye Health Reminder</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="themeToggleBtn" class="btn-ghost" type="button">Light Theme</button>
+          <button id="minimizeTrayBtn" class="btn-ghost" type="button">Hide to Tray</button>
+        </div>
+      </header>
+
+      <main class="grid-layout">
+        <section class="left-col">
+          <div class="card timer-card">
+            <div id="statusPill" class="status-pill">
+              <span class="status-dot"></span>
+              <span id="statusText">Active</span>
+            </div>
+
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 180 180">
+                <circle class="ring-track" cx="90" cy="90" r="78"></circle>
+                <circle
+                  id="progressRing"
+                  class="ring-progress"
+                  cx="90"
+                  cy="90"
+                  r="78"
+                  stroke-dasharray="490.09"
+                  stroke-dashoffset="0"
+                ></circle>
+              </svg>
+              <div class="ring-center">
+                <div id="timeReadout" class="time-readout">20:00</div>
+                <div id="timeSub" class="time-sub">until next break</div>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button id="pauseResumeBtn" class="btn-secondary" type="button">Pause</button>
+              <button id="resetTimerBtn" class="btn-secondary" type="button">Reset</button>
+              <button id="breakNowBtn" class="btn-primary full-width" type="button">
+                Take Break Now
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">
+              Today's Eye Breaks
+              <span id="statsDate" class="section-hint">Today</span>
+            </h2>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div id="completedCount" class="stat-val">0</div>
+                <div class="stat-label">Completed</div>
+              </div>
+              <div class="stat-box">
+                <div id="skippedCount" class="stat-val">0</div>
+                <div class="stat-label">Skipped</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-col">
+          <div class="card">
+            <h2 class="section-title">
+              Reminder Interval
+              <span class="section-hint">How often to look away</span>
+            </h2>
+            <div id="intervalPresets" class="preset-group">
+              <button type="button" class="chip" data-interval="15">15 min</button>
+              <button type="button" class="chip" data-interval="20">20 min (20-20-20)</button>
+              <button type="button" class="chip" data-interval="30">30 min</button>
+              <button type="button" class="chip" data-interval="45">45 min</button>
+              <button type="button" class="chip" data-interval="60">1 hour</button>
+            </div>
+            <div class="custom-row">
+              <label for="customIntervalInput">Custom (1–240 min):</label>
+              <input id="customIntervalInput" type="number" min="1" max="240" value="20" />
+              <button id="applyIntervalBtn" class="btn-secondary" type="button">Apply</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">
+              Break Duration
+              <span class="section-hint">How long to look 20 ft away</span>
+            </h2>
+            <div id="breakPresets" class="preset-group">
+              <button type="button" class="chip" data-break="20">20 sec (Recommended)</button>
+              <button type="button" class="chip" data-break="30">30 sec</button>
+              <button type="button" class="chip" data-break="60">60 sec</button>
+            </div>
+            <div class="custom-row">
+              <label for="customBreakInput">Custom (5–300 sec):</label>
+              <input id="customBreakInput" type="number" min="5" max="300" value="20" />
+              <button id="applyBreakBtn" class="btn-secondary" type="button">Apply</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">
+              Popup Style &amp; Behavior
+              <span class="section-hint">Saved automatically</span>
+            </h2>
+
+            <div class="segmented" style="margin-bottom: 14px;">
+              <button id="styleFloatingBtn" type="button" class="seg-btn">
+                <span class="seg-title">Floating Popup</span>
+                <span class="seg-desc">Always-on-top card on active screen</span>
+              </button>
+              <button id="styleFullscreenBtn" type="button" class="seg-btn">
+                <span class="seg-title">Full-Screen Overlay</span>
+                <span class="seg-desc">Dimmed backdrop to pause screen work</span>
+              </button>
+            </div>
+
+            <div class="setting-list">
+              <div id="allDisplaysRow" class="setting-row">
+                <div class="setting-info">
+                  <strong>Cover all monitors</strong>
+                  <span>Show full-screen overlay on every connected display</span>
+                </div>
+                <label class="switch">
+                  <input id="fullscreenAllDisplaysToggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Allow skipping break</strong>
+                  <span>Show a Skip button on the break reminder popup</span>
+                </div>
+                <label class="switch">
+                  <input id="allowSkipToggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Snooze option</strong>
+                  <span>Delay a reminder briefly when in the middle of a task</span>
+                </div>
+                <select id="snoozeSelect">
+                  <option value="0">Disabled</option>
+                  <option value="1">1 minute</option>
+                  <option value="3">3 minutes</option>
+                  <option value="5">5 minutes</option>
+                  <option value="10">10 minutes</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Gentle sound chime</strong>
+                  <span>Play a soft chime when a break starts and ends</span>
+                </div>
+                <div class="inline-actions">
+                  <button id="testSoundBtn" class="btn-ghost" type="button">Test</button>
+                  <label class="switch">
+                    <input id="soundToggle" type="checkbox" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>15-second pre-break notice</strong>
+                  <span>Show a quiet system notification before the popup opens</span>
+                </div>
+                <label class="switch">
+                  <input id="preWarningToggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Auto-pause when idle</strong>
+                  <span>Pause after inactivity and reset timer when you return</span>
+                </div>
+                <div class="inline-actions">
+                  <select id="idleMinutesSelect" title="Idle threshold">
+                    <option value="2">2m</option>
+                    <option value="5">5m</option>
+                    <option value="10">10m</option>
+                    <option value="15">15m</option>
+                  </select>
+                  <label class="switch">
+                    <input id="autoPauseIdleToggle" type="checkbox" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Minimize to system tray on close</strong>
+                  <span>Keep reminders running in the background when closing window</span>
+                </div>
+                <label class="switch">
+                  <input id="minimizeTrayToggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Start minimized in tray</strong>
+                  <span>Open silently in the system tray on app launch</span>
+                </div>
+                <label class="switch">
+                  <input id="startMinimizedToggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Launch at system startup</strong>
+                  <span>Automatically start EyeRest when signing in (packaged builds)</span>
+                </div>
+                <label class="switch">
+                  <input id="launchStartupToggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="sound.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

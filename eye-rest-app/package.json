@@ -1,0 +1,57 @@
+{
+  "name": "eye-rest-app",
+  "version": "1.0.0",
+  "description": "Desktop 20-20-20 eye care reminder app with customizable intervals, system tray support, and break popups.",
+  "main": "src/main/main.js",
+  "author": "EyeRest",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "icon": "node scripts/generate-icon.js",
+    "dist": "npm run icon && electron-builder --win"
+  },
+  "keywords": [
+    "eye-care",
+    "20-20-20",
+    "reminder",
+    "electron",
+    "tray"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.eyerest.reminder",
+    "productName": "EyeRest",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "EyeRest",
+      "runAfterFinish": true
+    }
+  }
+}
